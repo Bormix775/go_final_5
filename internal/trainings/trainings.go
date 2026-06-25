@@ -27,13 +27,22 @@ func (t *Training) Parse(datastring string) (err error) {
 	if err != nil {
 		return fmt.Errorf("failed to parse steps: %w", err)
 	}
+
+	if steps <= 0 {
+		return fmt.Errorf("steps cannot be negative: %d", steps)
+	}
+
 	t.Steps = steps
 	t.TrainingType = parts[1]
-
 	duration, err := time.ParseDuration(parts[2])
+
 	if err != nil {
 		return fmt.Errorf("failed to parse duration: %w", err)
 	}
+	if duration <= 0 {
+		return fmt.Errorf("duration must be positive: %v", duration)
+	}
+
 	t.Duration = duration
 	return nil
 }
@@ -63,7 +72,7 @@ func (t Training) ActionInfo() (string, error) {
 			"Длительность: %.2f ч.\n"+
 			"Дистанция: %.2f км.\n"+
 			"Скорость: %.2f км/ч\n"+
-			"Сожгли калорий: %.2f",
+			"Сожгли калорий: %.2f\n",
 		t.TrainingType,
 		t.Duration.Hours(),
 		distance,

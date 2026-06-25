@@ -7,7 +7,7 @@ import (
 
 type DataParser interface {
 	Parse(datastring string) error
-	Actioninfo() (string, error)
+	ActionInfo() (string, error)
 }
 
 func Info(dataset []string, dp DataParser) {
@@ -17,7 +17,7 @@ func Info(dataset []string, dp DataParser) {
 			log.Printf("Parsing error for data '%s': %v\n", data, err)
 			continue
 		}
-		info, err := dp.Actioninfo()
+		info, err := dp.ActionInfo()
 		if err != nil {
 			log.Printf("Error generating information for activity: %v\n", err)
 			continue

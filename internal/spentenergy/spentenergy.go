@@ -15,6 +15,12 @@ const (
 )
 
 func WalkingSpentCalories(steps int, weight, height float64, duration time.Duration) (float64, error) {
+	if steps <= 0 {
+		return 0, fmt.Errorf("steps must be greater than 0: %d", steps)
+	}
+	if duration <= 0 {
+		return 0, fmt.Errorf("duration must be positive")
+	}
 	if steps < 0 {
 		log.Printf("Invalid steps value: %d. Steps must be greater than 0", steps)
 		return 0, fmt.Errorf("steps cannot be negative: %d", steps)
@@ -38,6 +44,12 @@ func WalkingSpentCalories(steps int, weight, height float64, duration time.Durat
 }
 
 func RunningSpentCalories(steps int, weight, height float64, duration time.Duration) (float64, error) {
+	if steps <= 0 {
+		return 0, fmt.Errorf("steps must be greater than 0: %d", steps)
+	}
+	if duration <= 0 {
+		return 0, fmt.Errorf("duration must be positive")
+	}
 	if steps < 0 {
 		log.Printf("Invalid steps value: %d. Steps must be greater than 0", steps)
 		return 0, fmt.Errorf("steps cannot be negative: %d", steps)
